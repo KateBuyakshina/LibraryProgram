@@ -1,0 +1,52 @@
+﻿<Window x:Class="LibraryProgram.AddBookAuthors"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LibraryProgram"
+        mc:Ignorable="d"
+        Title="AddBookAuthors" Height="700" Width="1300" Background="#FFFFDCBE">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="430"/>
+            <RowDefinition Height="auto"/>
+
+        </Grid.RowDefinitions>
+
+        <!-- Верхний блок с заголовком -->
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" Background="#FF9C444A">
+            <TextBlock Text="Выберите автора для добавления" Style="{StaticResource TitleTextBlock}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Grid>
+
+        <!-- Блок с поиском -->
+        <StackPanel Grid.Row="1" Margin="0,30,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Text="Поиск по ФИО:" Style="{StaticResource MainTextBlock}" HorizontalAlignment="Left"/>
+            <TextBox x:Name="searchBox" Margin="10 0 0 0" HorizontalAlignment="Left" Style="{StaticResource TextBox}" TextChanged="SearchBoxTextChanged"/>
+        </StackPanel>
+
+        <!-- Лист с авторами -->
+        <Grid Grid.Row="2">
+
+            <ListBox x:Name="AuthorsList" Margin="20,20,20,0" Background="Transparent" Width="820" BorderBrush="#FF862F35" BorderThickness="2" VerticalAlignment="Top" Grid.ColumnSpan="2" >
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel HorizontalAlignment="Center" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#FFFFE0B2" CornerRadius="10" Padding="10" Margin="5" Width="700" BorderBrush="#FF862F35" BorderThickness="1" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding FullName, StringFormat='ФИО: {0}'}" Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- Кнопка Сохранить -->
+        <Button Content="Сохранить" Grid.Row="3" Margin="0 30 0 0" Style="{StaticResource ButtonStyle}" Click="SaveButtonClick"/>
+    </Grid>
+</Window>

@@ -1,0 +1,86 @@
+﻿<Window x:Class="LibraryProgram.InformationAboutBooks"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LibraryProgram"
+        mc:Ignorable="d"
+        Title="InformationAboutBooks" Height="700" Width="1300" Background="#FFFFDCBE">
+    <Grid>
+        <!-- Определяем строки и столбцы -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Верхняя панель -->
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" Background="#FF9C444A">
+            <TextBlock Text="Данные о книгах" Style="{StaticResource TitleTextBlock}" />
+        </Grid>
+
+        <!-- Левая боковая панель -->
+        <Border Grid.Row="1" Grid.Column="0" Background="#FFFFDCBE" BorderThickness="0,0,2,0" BorderBrush="#FF9C444A">
+            <StackPanel>
+                <Button Content="Добавить книгу" Style="{StaticResource ButtonStyle}" Margin="10 30 10 10" Click="AddBookButtonClick"  />
+                <Button Content="Редактировать книгу" Style="{StaticResource ButtonStyle}" Margin="10 10 10 10" Click="EditBookButtonClick"  />
+            </StackPanel>
+        </Border>
+
+        <!-- Основная рабочая область -->
+        <Grid Grid.Row="1" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0">
+                <TextBlock Text="Для редактирования выберите книгу в списке" Style="{StaticResource subtitleTextBlock}" Margin="0,30,0,0"/>
+
+                <!-- Поле для поиска -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 30 0 0">
+                    <TextBlock Text="Поиск по названию:" Style="{StaticResource MainTextBlock}" />
+                    <TextBox x:Name="searchBox" Margin="20 0 0 0" HorizontalAlignment="Left" Style="{StaticResource TextBox}" TextChanged="SearchBoxTextChanged"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="519*"/>
+                    <ColumnDefinition Width="401*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Лист с книгами -->
+                <ListBox x:Name="BooksList" Margin="20,40,20,20" Background="Transparent" Width="820" BorderBrush="#FF862F35" BorderThickness="2" VerticalAlignment="Top" Grid.ColumnSpan="2">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel HorizontalAlignment="Center" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#FFFFE0B2" CornerRadius="10" Padding="10" Margin="5" Width="700" BorderBrush="#FF862F35" BorderThickness="1" HorizontalAlignment="Center">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding booksTitle}" Foreground="#FF862F35" FontWeight="Bold" FontSize="26" />
+                                    <TextBlock Text="{Binding ISBN, StringFormat='ISBN: {0}'}" Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                                    <TextBlock Text="{Binding publishedYear, StringFormat='Год публикации: {0}'}" Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                                    <TextBlock Text="{Binding pageCount, StringFormat='Страниц: {0}'}" Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                                    <TextBlock Text="{Binding Publishers, StringFormat='Издательство: {0}'}" Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                                    <TextBlock Text="{Binding Genres, StringFormat='Жанр: {0}'}" Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                                    <TextBlock Text="{Binding Covers, StringFormat='Обложка: {0}'}" Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                                    <TextBlock Text="{Binding FullNameAuthors, StringFormat='Авторы: {0}'}" Foreground="#FF862F35" TextWrapping="Wrap" FontSize="24" Margin="0,5,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Grid>
+    </Grid>
+
+</Window>

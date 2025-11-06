@@ -1,0 +1,78 @@
+﻿<Window x:Class="LibraryProgram.AddOrEditBookCopy"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LibraryProgram"
+        mc:Ignorable="d"
+        Title="AddOrEditBookCopy" Height="700" Width="1300" Background="#FFFFDCBE">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и кнопка выхода -->
+        <Grid Grid.Row="0" Background="#FF9C444A">
+            <TextBlock Text="Добавление/Редактирование экземпляра книги" 
+                       Style="{StaticResource TitleTextBlock}" VerticalAlignment="Center" 
+                       Margin="20,0,0,0"/>
+        </Grid>
+
+        <!-- Поле для поиска -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="1" Margin="0,10,0,10">
+            <TextBlock Text="Поиск по названию:" Style="{StaticResource MainTextBlock}" />
+            <TextBox x:Name="searchBox" Width="300" Margin="10,0,0,0" 
+                     Style="{StaticResource TextBox}" TextChanged="SearchBoxTextChanged"/>
+        </StackPanel>
+
+        <!-- Список книг -->
+        <ListBox x:Name="BookCopiesList" Grid.Row="2" Margin="20,10,20,10" 
+                 Background="Transparent" BorderBrush="#FF862F35" BorderThickness="2">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#FFFFE0B2" CornerRadius="10" Padding="10" Margin="5"
+                            Width="800" BorderBrush="#FF862F35" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="{Binding BookTitle}" 
+                                       Foreground="#FF862F35" FontWeight="Bold" FontSize="26" />
+                            <TextBlock Text="{Binding ISBN, StringFormat='ISBN: {0}'}"
+                                       Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                            <TextBlock Text="{Binding PublishedYear, StringFormat='Год: {0}'}"
+                                       Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                            <TextBlock Text="{Binding PageCount, StringFormat='Страниц: {0}'}"
+                                       Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                            <TextBlock Text="{Binding Publisher, StringFormat='Издатель: {0}'}"
+                                       Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                            <TextBlock Text="{Binding Genre, StringFormat='Жанр: {0}'}"
+                                       Foreground="#FF862F35" FontSize="24" Margin="0,5,0,0" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Grid.Row="3" Text="При редактировании изменять только статус экземпляра" Style="{StaticResource MainTextBlock}" HorizontalAlignment="Center" />
+
+        <!-- Выбор статуса экземпляра -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,20">
+            <TextBlock Text="Статус экземпляра:" Style="{StaticResource MainTextBlock}" />
+            <ComboBox x:Name="statusComboBox" Margin="10,0,0,0" VerticalAlignment="Top"
+                      Style="{StaticResource ComboBox}"/>
+        </StackPanel>
+
+        <!-- Кнопка сохранения -->
+        <Button Content="Сохранить" Grid.Row="5" Margin="0,20,0,20" 
+                Style="{StaticResource ButtonStyle}" Click="SaveButtonClick" />
+    </Grid>
+</Window>

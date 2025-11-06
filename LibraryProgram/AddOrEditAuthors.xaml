@@ -1,0 +1,51 @@
+﻿<Window x:Class="LibraryProgram.AddOrEditAuthors"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LibraryProgram"
+        mc:Ignorable="d"
+        Title="AddOrEditAuthors" Height="700" Width="1300" Background="#FFFFDCBE">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="480"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" Background="#FF9C444A">
+            <TextBlock Text="Добавление/Редактирование авторов" Style="{StaticResource TitleTextBlock}" />
+        </Grid>
+
+        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Фамилия:" Style="{StaticResource MainTextBlock}" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Margin="0 30 20 0"/>
+            <TextBox Name="txtSurname" Style="{StaticResource TextBox}"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="0 30 0 0"/>
+
+            <TextBlock Text="Имя:" Style="{StaticResource MainTextBlock}"  Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="0 10 20 0"/>
+            <TextBox Name="txtName" Style="{StaticResource TextBox}"  Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Margin="0 10 0 0"/>
+
+            <TextBlock Text="Отчество:" Style="{StaticResource MainTextBlock}"  Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" Margin="0 10 20 0"/>
+            <TextBox Name="txtPatronymic" Style="{StaticResource TextBox}"  Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="0 10 0 0"/>
+
+        </Grid>
+
+        <Button Content="Сохранить" Grid.Row="2"  Margin="0 30 0 0" Style="{StaticResource ButtonStyle}" Click="SaveButtonClick" />
+    </Grid>
+</Window>
